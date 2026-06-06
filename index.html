@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriScan Showcase - Vitrine de Portfólio</title>
+    <style>
+        /* INLINE BRUTALIST CSS */
+        
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&family=Share+Tech+Mono&display=swap');
+
+:root {
+    --bg: #0d0e10;
+    --card-bg: #14161a;
+    --accent: #39ff14; /* Acid Green */
+    --accent-red: #ff3131; /* Neon Red */
+    --text: #f3f4f6;
+    --text-muted: #9ca3af;
+    --border: 2px solid #39ff14;
+    --border-red: 2px solid #ff3131;
+    --border-muted: 2px solid #374151;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 2rem 1rem;
+    line-height: 1.6;
+    background-image: radial-gradient(rgba(57, 255, 20, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Header / HUD styling */
+header {
+    border: var(--border);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    background: var(--card-bg);
+    position: relative;
+    box-shadow: 6px 6px 0px #39ff14;
+}
+
+h1 {
+    font-size: 2.8rem;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    color: var(--text);
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.badge-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.badge {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.8rem;
+    padding: 0.3rem 0.6rem;
+    background: #000;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.badge.danger {
+    border-color: var(--accent-red);
+    color: var(--accent-red);
+}
+
+/* Cards and Grid */
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media(min-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.card {
+    background: var(--card-bg);
+    border: var(--border-muted);
+    padding: 1.5rem;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    border-color: var(--accent);
+    transform: translate(-4px, -4px);
+    box-shadow: 4px 4px 0px var(--accent);
+}
+
+.card.interactive {
+    border: var(--border);
+    box-shadow: 4px 4px 0px var(--accent);
+}
+
+h2, h3 {
+    font-family: 'Share Tech Mono', monospace;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+h2 {
+    font-size: 1.8rem;
+    border-bottom: 1px solid #374151;
+    padding-bottom: 0.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+/* Interactive Simulator */
+.simulator {
+    background: #000;
+    border: var(--border);
+    border-radius: 4px;
+    padding: 1rem;
+    font-family: 'Share Tech Mono', monospace;
+    min-height: 250px;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.sim-header {
+    border-bottom: 1px solid #333;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    color: var(--accent);
+}
+
+.sim-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    overflow-y: auto;
+    max-height: 350px;
+    padding: 0.5rem;
+}
+
+.message {
+    padding: 0.5rem 0.8rem;
+    border-radius: 4px;
+    max-width: 80%;
+    font-size: 0.95rem;
+}
+
+.message.user {
+    background: #1f2937;
+    color: #fff;
+    align-self: flex-end;
+}
+
+.message.bot {
+    background: #111827;
+    border-left: 3px solid var(--accent);
+    color: var(--accent);
+    align-self: flex-start;
+}
+
+.sim-input-area {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.sim-input {
+    flex-grow: 1;
+    background: #111;
+    border: 1px solid #333;
+    color: var(--accent);
+    padding: 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+.sim-input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.btn {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 0.5rem 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-family: 'Share Tech Mono', monospace;
+    transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+    background: #fff;
+    box-shadow: 2px 2px 0px var(--accent);
+    transform: translate(-2px, -2px);
+}
+
+.btn.danger {
+    background: var(--accent-red);
+    color: #fff;
+}
+
+.btn.danger:hover {
+    box-shadow: 2px 2px 0px var(--accent-red);
+}
+
+/* Security Notice Box */
+.security-notice {
+    border: var(--border-red);
+    background: rgba(255, 49, 49, 0.05);
+    padding: 1.5rem;
+    margin: 2rem 0;
+    box-shadow: 6px 6px 0px var(--accent-red);
+}
+
+.security-notice p {
+    color: #fca5a5;
+    font-size: 0.95rem;
+}
+
+/* Tech Grid */
+.tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.8rem;
+    margin: 1.5rem 0;
+}
+
+.tech-item {
+    background: #111;
+    border: 1px solid #333;
+    text-align: center;
+    padding: 0.8rem 0.5rem;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.9rem;
+    color: #fff;
+}
+
+.tech-item:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Contact Links */
+.contact-links {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 3rem;
+    border-top: 1px solid #1f2937;
+    padding-top: 2rem;
+}
+
+.contact-links a {
+    color: var(--accent);
+    text-decoration: none;
+    font-family: 'Share Tech Mono', monospace;
+    font-weight: bold;
+    border: 1px solid var(--accent);
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+}
+
+.contact-links a:hover {
+    background: var(--accent);
+    color: #000;
+    box-shadow: 3px 3px 0px #fff;
+    transform: translate(-3px, -3px);
+}
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="badge-container">
+                <span class="badge">SAAS DE NUTRIÇÃO</span>
+                <span class="badge">AGENTE DE IA</span>
+                <span class="badge danger">CÓDIGO PRIVADO</span>
+            </div>
+            <h1>NutriScan IA</h1>
+            <p>Plataforma SaaS de inteligência nutricional, com análises automatizadas de hábitos alimentares e orquestração de WhatsApp.</p>
+        </header>
+
+        <div class="security-notice">
+            <h2>🔒 Aviso de Segurança e Propriedade</h2>
+            <p>Este repositório é uma vitrine técnica demonstrando a arquitetura e capacidades do NutriScan. O código-fonte do backend em Go, microsserviço de IA em Python e configurações críticas do Supabase são mantidos privados para proteger a propriedade intelectual e chaves de integração do projeto.</p>
+        </div>
+
+        <h2>🛠️ Tecnologias Utilizadas</h2>
+        <div class="tech-grid">
+            <div class="tech-item">Go (Kernel)</div>
+            <div class="tech-item">Next.js 16</div>
+            <div class="tech-item">TypeScript</div>
+            <div class="tech-item">Python</div>
+            <div class="tech-item">FastAPI</div>
+            <div class="tech-item">Supabase</div>
+            <div class="tech-item">PostgreSQL</div>
+            <div class="tech-item">Evolution API</div>
+            <div class="tech-item">n8n</div>
+            <div class="tech-item">Docker</div>
+        </div>
+
+        <h2>💬 Simulador de Agente de Nutrição (MarIA)</h2>
+        <p style="margin-bottom: 1rem; color: var(--text-muted);">Experimente como a MarIA processa alimentos e interage de forma síncrona com os pacientes do NutriScan:</p>
+        <div class="simulator" id="sim">
+            <div class="sim-header">
+                <span>SIMULADOR DE DIETA - MARIA CHATBOT</span>
+                <span>STATUS: CONECTADO</span>
+            </div>
+            <div class="sim-content" id="sim-messages">
+                <div class="message bot">Olá! Eu sou a MarIA, seu assistente inteligente do NutriScan. Envie-me o que você comeu ou pergunte algo sobre sua dieta!</div>
+            </div>
+            <div class="sim-input-area">
+                <input type="text" class="sim-input" id="sim-input" placeholder="Ex: Comi arroz, feijão e frango grelhado. Quantas calorias?">
+                <button class="btn" onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+
+        <h2>🚀 Funcionalidades Chave Implementadas</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Análise Alimentar com IA</h3>
+                <p>Processamento cognitivo de descrições e fotos de refeições. Cálculo instantâneo de macronutrientes (proteínas, carboidratos, gorduras e calorias totais) via API do Groq e OpenAI.</p>
+            </div>
+            <div class="card">
+                <h3>Go Kernel de Alta Performance</h3>
+                <p>Backend unificado em Go controlando roteamento de webhooks e bypass de segurança RLS clínico com auditorias estritas para garantir privacidade dos prontuários.</p>
+            </div>
+            <div class="card">
+                <h3>Cobrança Recorrente (Pagar.me)</h3>
+                <p>Integração de checkout multi-tenant, controle de planos de assinatura e liberação automática de assentos para clínicas de nutrição.</p>
+            </div>
+            <div class="card">
+                <h3>Integração com WhatsApp</h3>
+                <p>Utilização da Evolution API v2 com filas Redis para evitar concorrência no recebimento de payloads e webhooks em tempo de execução.</p>
+            </div>
+        </div>
+
+        <div class="contact-links">
+            <a href="https://www.linkedin.com/in/nemilsonalves" target="_blank">LinkedIn</a>
+            <a href="mailto:nemilson.alves.dev@gmail.com">E-mail de Contato</a>
+            <a href="https://github.com/NemilsonAlves" target="_blank">Perfil GitHub</a>
+        </div>
+    </div>
+
+    <script>
+        const chat = document.getElementById('sim-messages');
+        const input = document.getElementById('sim-input');
+
+        input.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            // Add user message
+            addMessage(text, 'user');
+            input.value = '';
+
+            // Simulated response
+            setTimeout(() => {
+                let response = "";
+                const lowerText = text.toLowerCase();
+
+                if (lowerText.includes('arroz') || lowerText.includes('feijão') || lowerText.includes('frango')) {
+                    response = "Refeição balanceada! Calculando macros estimados para Arroz, Feijão e Frango grelhado (150g):\n🔥 Calorias: 420 kcal\n🍗 Proteínas: 35g\n🌾 Carboidratos: 45g\n🥑 Gorduras: 8g.\nDeseja registrar esta refeição no seu prontuário clínico?";
+                } else if (lowerText.includes('caloria') || lowerText.includes('calorias')) {
+                    response = "As calorias recomendadas dependem da sua meta. Geralmente, para manutenção, estimamos de 2000 a 2400 kcal. O NutriScan calcula sua taxa metabólica basal de forma precisa no painel do profissional!";
+                } else {
+                    response = "Mensagem recebida com sucesso. O motor de Roteamento de IA (AI-Brain) em Python interpretou a sua solicitação. Todos os dados foram processados e atualizados no banco de dados Supabase via Go Kernel.";
+                }
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const msg = document.createElement('div');
+            msg.className = `message ${sender}`;
+            msg.innerHTML = text.replace(/\n/g, '<br>');
+            chat.appendChild(msg);
+            chat.scrollTop = chat.scrollHeight;
+        }
+    </script>
+</body>
+</html>
